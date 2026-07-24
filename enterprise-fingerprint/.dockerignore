@@ -1,0 +1,33 @@
+# Git
+.git
+.gitignore
+
+# 文档
+README.md
+docs/
+
+# 测试
+test/
+*_test.go
+
+# 依赖
+vendor/
+
+# IDE
+.idea/
+.vscode/
+
+# 操作系统
+.DS_Store
+Thumbs.db
+
+# 临时文件
+*.tmp
+*.log
+
+# 构建产物
+dist/
+build/
+
+# 本地测试数据
+test_data.json

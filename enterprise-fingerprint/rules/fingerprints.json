@@ -1,0 +1,78 @@
+[
+  {
+    "protocol": "SSH",
+    "product": "OpenSSH",
+    "regex": "SSH-2\\.0-(OpenSSH[_\\-])([\\d.]+)",
+    "version_group": 2,
+    "confidence": 0.95,
+    "os_patterns": [
+      {"regex": "Ubuntu", "os_hint": "Ubuntu"},
+      {"regex": "Debian", "os_hint": "Debian"},
+      {"regex": "CentOS", "os_hint": "CentOS"}
+    ]
+  },
+  {
+    "protocol": "SSH",
+    "product": "Dropbear",
+    "regex": "SSH-2\\.0-(Dropbear[_\\-])([\\d.]+)",
+    "version_group": 2,
+    "confidence": 0.90,
+    "os_patterns": []
+  },
+  {
+    "protocol": "HTTP",
+    "product": "nginx",
+    "regex": "Server:\\s*nginx/([\\d.]+)",
+    "version_group": 1,
+    "confidence": 0.95,
+    "os_patterns": []
+  },
+  {
+    "protocol": "HTTP",
+    "product": "Apache",
+    "regex": "Server:\\s*Apache/([\\d.]+)",
+    "version_group": 1,
+    "confidence": 0.90,
+    "os_patterns": []
+  },
+  {
+    "protocol": "HTTP",
+    "product": "Jetty",
+    "regex": "Server:\\s*Jetty/([\\d.]+)",
+    "version_group": 1,
+    "confidence": 0.85,
+    "os_patterns": []
+  },
+  {
+    "protocol": "MySQL",
+    "product": "MySQL",
+    "regex": "(\\d+\\.\\d+\\.\\d+)",
+    "version_group": 1,
+    "confidence": 0.90,
+    "os_patterns": []
+  },
+  {
+    "protocol": "Redis",
+    "product": "Redis",
+    "regex": "redis",
+    "version_group": 0,
+    "confidence": 0.70,
+    "os_patterns": []
+  },
+  {
+    "protocol": "FTP",
+    "product": "ProFTPD",
+    "regex": "ProFTPD ([\\d.]+)",
+    "version_group": 1,
+    "confidence": 0.90,
+    "os_patterns": []
+  },
+  {
+    "protocol": "FTP",
+    "product": "vsftpd",
+    "regex": "vsftpd ([\\d.]+)",
+    "version_group": 1,
+    "confidence": 0.90,
+    "os_patterns": []
+  }
+]

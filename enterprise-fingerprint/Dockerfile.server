@@ -1,0 +1,44 @@
+# 多阶段构建 - 生产级优化
+FROM golang:1.21-alpine AS builder
+
+# 安装构建依赖
+RUN apk add --no-cache git ca-certificates
+
+# 设置工作目录
+WORKDIR /build
+
+# 复制依赖文件
+COPY go.mod go.sum ./
+RUN go mod download
+
+# 复制源代码
+COPY . .
+
+# 编译服务端
+RUN CGO_ENABLED=0 GOOS=linux go build -a -installsuffix cgo -ldflags="-w -s" -o server ./cmd/server
+
+# 最终镜像 - 最小化
+FROM scratch
+
+# 从构建阶段复制必要文件
+COPY --from=builder /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/
+COPY --from=builder /build/server /app/server
+
+# 复制规则文件
+COPY rules /app/rules
+
+# 设置工作目录
+WORKDIR /app
+
+# 使用非root用户
+USER 65534:65534
+
+# 暴露端口
+EXPOSE 8080
+
+# 健康检查
+HEALTHCHECK --interval=30s --timeout=10s --start-period=5s --retries=3 \
+  CMD ["/app/server", "health"] || exit 1
+
+# 启动服务
+ENTRYPOINT ["/app/server"]
